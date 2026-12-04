@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 
-<title>포항 여행코스 | 스페이스워크·환호공원·영일대해수욕장 반나절 코스</title>
+<title>포항 여행 가이드 | 스페이스워크·영일대·호미곶 코스 한눈에</title>
 
-<meta name="description" content="포항 스페이스워크부터 환호공원, 영일대해수욕장까지 이어지는 반나절 여행코스와 영일대 식사 동선을 한눈에 확인하세요.">
+<meta name="description" content="포항 여행을 반나절·당일치기·2박3일로 나눠 정리한 가이드. 스페이스워크 운영시간과 주차, 죽도시장·영일대 동선, 호미곶·구룡포 드라이브, 울릉도 배편, 해병대 면회까지 실제 확인한 내용으로 안내합니다.">
 
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#ffffff">
@@ -14,264 +14,248 @@
 <link rel="canonical" href="https://pohang-travel.vercel.app/">
 
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
 
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="포항여행">
-<meta property="og:title" content="스페이스워크 → 환호공원 → 영일대해수욕장 반나절 코스">
-<meta property="og:description" content="포항 북구 대표 여행지와 영일대 식사 동선을 한 번에 확인하세요.">
+<meta property="og:title" content="포항 여행 가이드 | 스페이스워크·영일대·호미곶 코스 한눈에">
+<meta property="og:description" content="포항 여행을 반나절·당일치기·2박3일로 나눠 정리한 가이드. 스페이스워크 운영시간과 주차, 죽도시장·영일대 동선, 호미곶·구룡포 드라이브, 울릉도 배편, 해병대 면회까지 실제 확인한 내용으로 안내합니다.">
 <meta property="og:image" content="https://pohang-travel.vercel.app/pohang-course-hero.png">
 <meta property="og:url" content="https://pohang-travel.vercel.app/">
-
-<style>
-:root{
-  --ink:#17243d;
-  --blue:#1565c0;
-  --sky:#eaf5ff;
-  --line:#dbe7f2;
-  --muted:#667085;
-  --max:920px;
-}
-
-*{box-sizing:border-box}
-
-html{scroll-behavior:smooth}
-
-body{
-  margin:0;
-  font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;
-  color:var(--ink);
-  background:#fff;
-  line-height:1.7;
-}
-
-a{color:inherit}
-
-.wrap{
-  max-width:var(--max);
-  margin:auto;
-  padding:0 20px;
-}
-
-.top{
-  position:sticky;
-  top:0;
-  z-index:5;
-  background:rgba(255,255,255,.94);
-  border-bottom:1px solid var(--line);
-  backdrop-filter:blur(8px);
-}
-
-.nav{
-  height:64px;
-  display:flex;
-  align-items:center;
-}
-
-.brand{
-  display:flex;
-  align-items:center;
-  font-weight:950;
-  font-size:22px;
-  text-decoration:none;
-  letter-spacing:-1px;
-}
-
-.brandmark{
-  display:inline-grid;
-  place-items:center;
-  width:42px;
-  height:42px;
-  margin-right:10px;
-  border-radius:12px;
-  background:var(--ink);
-  color:#fff;
-  font-size:13px;
-  font-weight:900;
-}
-
-.hero{
-  padding:34px 0 16px;
-}
-
-.eyebrow{
-  color:var(--blue);
-  font-weight:800;
-}
-
-.hero h1{
-  font-size:clamp(30px,7vw,52px);
-  line-height:1.18;
-  margin:8px 0 14px;
-  letter-spacing:-1.8px;
-}
-
-.lead{
-  font-size:18px;
-  color:#475467;
-}
-
-.heroimg{
-  width:100%;
-  aspect-ratio:16/9;
-  object-fit:cover;
-  border-radius:22px;
-  margin:18px 0;
-  box-shadow:0 16px 45px rgba(31,65,105,.12);
-}
-
-.chips{
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-}
-
-.chip{
-  background:var(--sky);
-  border:1px solid #cfe6fb;
-  border-radius:999px;
-  padding:7px 12px;
-  font-size:14px;
-  font-weight:700;
-}
-
-.card{
-  border:1px solid var(--line);
-  border-radius:18px;
-  padding:20px;
-  margin:18px 0;
-  background:#fff;
-}
-
-.card h2{
-  margin:0 0 8px;
-  font-size:23px;
-}
-
-.route{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:12px;
-}
-
-.stop{
-  background:#f8fbff;
-  border-radius:16px;
-  padding:18px;
-  border:1px solid var(--line);
-}
-
-.num{
-  display:inline-grid;
-  place-items:center;
-  width:30px;
-  height:30px;
-  border-radius:50%;
-  background:var(--ink);
-  color:#fff;
-  font-weight:900;
-}
-
-.note{
-  background:#fff9e9;
-  border:1px solid #f4df9e;
-  border-radius:16px;
-  padding:16px;
-}
-
-.food{
-  background:#f7fbff;
-  border:1px solid #cfe6fb;
-}
-
-.cta{
-  display:block;
-  text-align:center;
-  text-decoration:none;
-  background:var(--ink);
-  color:#fff;
-  padding:15px;
-  border-radius:14px;
-  font-weight:900;
-  margin:12px 0;
-}
-
-.cta.secondary{
-  background:#fff;
-  color:var(--ink);
-  border:1px solid var(--ink);
-}
-
-.ad{
-  border:1px dashed #a9b9c9;
-  color:#7b8b9c;
-  border-radius:14px;
-  padding:24px;
-  text-align:center;
-  margin:28px 0;
-  background:#fafcff;
-}
-
-.footer{
-  margin-top:44px;
-  padding:30px 0 50px;
-  border-top:1px solid var(--line);
-  color:var(--muted);
-  font-size:14px;
-}
-
-@media(max-width:680px){
-  .route{
-    grid-template-columns:1fr;
-  }
-
-  .hero{
-    padding-top:24px;
-  }
-
-  .hero h1{
-    letter-spacing:-1px;
-  }
-
-  .lead{
-    font-size:16px;
-  }
-}
-</style>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="포항 여행 가이드 | 스페이스워크·영일대·호미곶 코스 한눈에">
+<meta name="twitter:description" content="포항 여행을 반나절·당일치기·2박3일로 나눠 정리한 가이드. 스페이스워크 운영시간과 주차, 죽도시장·영일대 동선, 호미곶·구룡포 드라이브, 울릉도 배편, 해병대 면회까지 실제 확인한 내용으로 안내합니다.">
+<meta name="twitter:image" content="https://pohang-travel.vercel.app/pohang-course-hero.png">
 
 <script type="application/ld+json">
-{
-  "@context":"https://schema.org",
-  "@type":"WebSite",
-  "name":"포항여행",
-  "alternateName":"포항 여행",
-  "url":"https://pohang-travel.vercel.app/"
-}
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "포항여행",
+    "alternateName": "포항 여행 가이드",
+    "url": "https://pohang-travel.vercel.app/",
+    "inLanguage": "ko-KR"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "포항 여행 가이드 6편",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "포항·경주·부산·대마도 2박3일 코스",
+        "url": "https://pohang-travel.vercel.app/pohang-busan-tsushima.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "스페이스워크·환호공원 주차·운영시간·야경",
+        "url": "https://pohang-travel.vercel.app/spacewalk-hwanho.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "죽도시장·두호항·영일대 당일치기",
+        "url": "https://pohang-travel.vercel.app/jukdo-duho-course.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "호미곶·구룡포 남부 해안 드라이브",
+        "url": "https://pohang-travel.vercel.app/homigot-guryongpo.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "name": "포항 영일만항 울릉도 배편",
+        "url": "https://pohang-travel.vercel.app/ulleung-ferry-guide.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 6,
+        "name": "해병대 수료식 면회 동선",
+        "url": "https://pohang-travel.vercel.app/marine-corps-visit.html"
+      }
+    ]
+  }
+]
 </script>
-
 </head>
 
 <body>
-
+<a class="skip" href="#main">본문 바로가기</a>
 <header class="top">
   <div class="wrap nav">
     <a class="brand" href="/">
       <span class="brandmark">포항</span>
       <span>포항여행</span>
     </a>
+    <nav class="menu" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/spacewalk-hwanho.html">스페이스워크</a>
+      <a href="/jukdo-duho-course.html">시내 당일치기</a>
+      <a href="/homigot-guryongpo.html">남부 드라이브</a>
+      <a href="/pohang-busan-tsushima.html">2박3일</a>
+      <a href="/ulleung-ferry-guide.html">울릉도 배편</a>
+      <a href="/marine-corps-visit.html">해병대 면회</a>
+    </nav>
   </div>
 </header>
-
-<main class="wrap">
-
+<main id="main" class="wrap">
 <section class="hero">
 
-  <div class="eyebrow">POHANG HALF-DAY COURSE</div>
+  <div class="eyebrow">POHANG TRAVEL GUIDE</div>
 
   <h1>
-    스페이스워크에서 영일대까지<br>
-    포항 반나절 여행코스
+    포항 여행, 하루부터<br>
+    2박3일까지 동선으로
   </h1>
 
-  <p
+  <p class="lead">
+    스페이스워크와 영일대해수욕장이 있는 북구 시내부터 호미곶·구룡포 남부 해안,
+    울릉도 배편과 해병대 면회까지. 운영시간과 주차, 실제 소요시간을 확인해 정리했습니다.
+  </p>
+
+  <img class="heroimg" src="/pohang-course-hero.png" width="1200" height="675"
+       alt="포항 스페이스워크와 영일대해수욕장 해안 풍경" fetchpriority="high">
+
+  <div class="chips">
+    <span class="chip">정보 기준 2026-12-05</span>
+    <span class="chip">자가용 동선 중심</span>
+    <span class="chip">대중교통 팁 포함</span>
+    <span class="chip">무료 주차 위주</span>
+  </div>
+
+</section>
+
+<section class="card">
+
+  <h2><span class="kicker">HALF DAY</span>포항 반나절 코스: 스페이스워크 → 환호공원 → 영일대해수욕장</h2>
+
+  <p>포항에 반나절만 있다면 북구 시내 세 곳이 한 줄로 이어집니다. 스페이스워크에서 영일대해수욕장까지
+  차로 4분(1.6km)이라 이동에 시간을 쓰지 않습니다. 계단 체험을 넣으면 3시간, 야경까지 보면 4시간쯤 잡습니다.</p>
+
+  <div class="route">
+    <div class="stop">
+      <span class="num">1</span>
+      <b>스페이스워크</b>
+      <span>환호공원 · 동절기 평일 10:00~17:00 / 주말 18:00 · 무료, 예약 없음</span>
+    </div>
+    <div class="stop">
+      <span class="num">2</span>
+      <b>환호공원 산책</b>
+      <span>미술관·야생화동산 · 30~40분 · 주차장에서 오르막 5~12분</span>
+    </div>
+    <div class="stop">
+      <span class="num">3</span>
+      <b>영일대해수욕장</b>
+      <span>1.7km 백사장과 해상누각 · 노을 17:08(12월 초) · 야경 조명</span>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>겨울에 가면 시간이 짧습니다</b>
+    스페이스워크는 11월~3월 평일 17시, 주말·공휴일 18시에 계단 입구가 닫힙니다. 매월 첫째 월요일은
+    휴무이고, 비가 오거나 바람이 초속 8m를 넘으면 입구가 자동으로 막힙니다. 조형물 조명은 밤에도 켜져
+    있어서 <strong>계단에 오르지 못해도 야경은 볼 수 있습니다</strong>.
+  </div>
+
+</section>
+
+<h2 style="margin-top:34px">여행 가이드 6편</h2>
+<p>일정 길이에 맞춰 골라 보세요. 각 페이지에 시간대별 동선, 주차 위치, 준비물 체크리스트를 함께 담았습니다.</p>
+
+<div class="guides">
+
+  <a class="guide" href="/spacewalk-hwanho.html">
+    <span class="tag">북구 · 반나절</span>
+    <strong>스페이스워크 운영시간·주차·야경 코스</strong>
+    <span class="desc">동절기 17시 마감과 첫째 월요일 휴무, 무료 주차장 3곳에서 오르는 길, 조명이 켜지는 시간까지.</span>
+  </a>
+
+  <a class="guide" href="/jukdo-duho-course.html">
+    <span class="tag">시내 · 당일치기</span>
+    <strong>죽도시장 · 두호항 · 영일대해수욕장</strong>
+    <span class="desc">오전 시장 구경부터 영일대 야경까지 시간대별 동선. 공영주차장 요금과 어시장 골목 순서.</span>
+  </a>
+
+  <a class="guide" href="/homigot-guryongpo.html">
+    <span class="tag">남부 · 드라이브</span>
+    <strong>호미곶 · 구룡포 일본인가옥거리</strong>
+    <span class="desc">영일대에서 남쪽으로 80km 왕복. 무료 주차, 근대문화역사관 관람 시간, 겨울 과메기까지.</span>
+  </a>
+
+  <a class="guide" href="/pohang-busan-tsushima.html">
+    <span class="tag">2박3일 · 배편</span>
+    <strong>포항 · 경주 · 부산 · 대마도</strong>
+    <span class="desc">불국사 무료 관람과 부산항 배편 시간, 대마도 히타카츠·이즈하라 소요시간과 여권 준비물.</span>
+  </a>
+
+  <a class="guide" href="/ulleung-ferry-guide.html">
+    <span class="tag">울릉도 · 숙박 연계</span>
+    <strong>영일만항 울릉도 배편과 전날 동선</strong>
+    <span class="desc">23시 심야 출항과 구항 낮 배편 비교. 무료 주차·셔틀, 발권 시간, 전날 저녁 식사 동선.</span>
+  </a>
+
+  <a class="guide" href="/marine-corps-visit.html">
+    <span class="tag">오천읍 · 가족 행사</span>
+    <strong>해병대 수료식 면회 동선과 주차</strong>
+    <span class="desc">교육훈련단 위치와 8시 30분 개문, 초청장·신분증 준비물, 수료식 뒤 5시간 면회 계획.</span>
+  </a>
+
+</div>
+
+<section class="card food" id="meal">
+  <h2><span class="kicker">MEAL STOP</span>포항 도착하면 들르는 곳</h2>
+  <p><a href="https://영일대횟집.kr/" target="_blank" rel="noopener"><strong>영일대해수욕장 앞 영일대횟집</strong></a>는
+  영일대해수욕장 북쪽 끝, 해안로변에 있는 횟집입니다. 바다를 면한 2층 창가와 프라이빗 룸이 있어
+  가족 여행이나 단체 일정 마무리에 무리가 없습니다. 포항 반나절 코스의 마지막 지점인 영일대해수욕장과 바로 이어집니다.</p>
+  <table class="facts">
+    <tr><th>상호</th><td>영일대횟집</td></tr>
+    <tr><th>주소</th><td>경북 포항시 북구 두호동 해안로 227-1</td></tr>
+    <tr><th>전화</th><td>054-242-0080</td></tr>
+    <tr><th>영업시간</th><td>매일 10:30~21:30 · 라스트오더 20:30</td></tr>
+    <tr><th>좌석</th><td>2층 프라이빗 룸 6~12명 · 단체석 최대 60명 · 오션뷰</td></tr>
+    <tr><th>대표 메뉴</th><td>대게 스페셜 코스(2인 20만 / 3인 30만 / 4인 35만),
+    대방어회(2인 11만 / 3인 16만 / 4인 21만), 모둠회(소 9만 / 중 13만 / 대 16만), 물회(1.9만~)</td></tr>
+  </table>
+  <a class="cta" href="https://영일대횟집.kr/" target="_blank" rel="noopener">영일대횟집 메뉴와 예약 안내 보기</a>
+</section>
+
+
+<section class="related">
+  <h2>함께 보면 좋은 가이드</h2>
+  <ul>
+      <li><a href="/spacewalk-hwanho.html">스페이스워크 동절기 운영시간과 주차 3곳</a></li>
+      <li><a href="/jukdo-duho-course.html">죽도시장에서 영일대까지 당일치기 동선</a></li>
+      <li><a href="/homigot-guryongpo.html">호미곶·구룡포 남부 해안 드라이브</a></li>
+      <li><a href="/ulleung-ferry-guide.html">영일만항 울릉도 배편 시간과 주차</a></li>
+  </ul>
+</section>
+
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="flinks">
+      <a href="/">홈</a>
+      <a href="/about.html">사이트 소개</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="/sitemap.xml">사이트맵</a>
+    </div>
+    <p>포항여행 · 포항 여행 동선과 운영시간을 직접 확인해 정리합니다.</p>
+    <p>문의 <a href="tel:0542420080">054-242-0080</a> (영일대횟집)</p>
+    <p class="fine">정보는 2026년 12월 5일 기준입니다. 운영시간·요금은 시설 사정으로 바뀔 수 있으니
+    방문 전 공식 안내를 한 번 더 확인하세요. 이 사이트의 일부 여행 코스는 포항 영일대횟집이 운영하는
+    식사 동선을 함께 안내하며, 자세한 내용은 <a href="/about.html">사이트 소개</a>에 적었습니다.</p>
+  </div>
+</footer>
+
+</body>
+</html>
