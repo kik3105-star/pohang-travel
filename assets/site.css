@@ -179,7 +179,7 @@ article h2{
   padding-top:6px;
 }
 
-article h2 .kicker{
+h2 .kicker{
   display:block;
   font-size:12px;
   letter-spacing:.12em;
@@ -264,9 +264,8 @@ article strong{color:#0f1b30}
 
 .photo img{
   width:100%;
+  height:auto;
   border-radius:16px;
-  aspect-ratio:16/9;
-  object-fit:cover;
   background:#eef4fa;
 }
 
