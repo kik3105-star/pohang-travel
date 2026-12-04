@@ -253,9 +253,11 @@ article strong{color:#0f1b30}
   line-height:1.45;
   margin:0 0 6px;
   color:#0f1b30;
+  word-break:keep-all;
+  text-wrap:pretty;
 }
 
-.qa-item p{margin:0;font-size:15.5px;color:#3d4c63;line-height:1.72}
+.qa-item p{margin:0;font-size:15.5px;color:#3d4c63;line-height:1.72;word-break:keep-all}
 
 .route{
   display:grid;
