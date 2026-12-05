@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /bot-stats
+Disallow: /bot-stats.html
+Disallow: /api/
 
 Sitemap: https://pohang-travel.vercel.app/sitemap.xml
