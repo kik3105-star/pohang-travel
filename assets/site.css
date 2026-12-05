@@ -176,6 +176,10 @@ img{max-width:100%;height:auto;display:block}
 
 .breadcrumb a{text-decoration:none;color:#4b5c76}
 .breadcrumb span{color:#aab6c6;padding:0 6px}
+.breadcrumb span[aria-current]{color:var(--muted);padding:0}
+
+/* 메인: 네비 바로 아래 빵부스러기 → 히어로 여백은 조금만 둡니다 */
+.breadcrumb+.hero{padding-top:18px}
 
 article h2{
   font-size:clamp(21px,4.6vw,26px);
@@ -830,6 +834,8 @@ article strong{color:#0f1b30}
     border-radius:14px;
   }
 
+  .breadcrumb{padding-top:14px}
+  .breadcrumb+.hero{padding-top:14px}
   .hero{padding-top:24px}
   .hero h1{letter-spacing:-1px}
   .lead{font-size:16px}
