@@ -12,6 +12,8 @@
 <meta name="naver-site-verification" content="82be6f9073659a44360e8c4d1167efcfbc16365e" />
 <meta name="theme-color" content="#ffffff">
 
+<script>document.documentElement.classList.add('anim');</script>
+
 <link rel="canonical" href="https://pohang-travel.vercel.app/spacewalk-hwanho.html">
 
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -256,5 +258,67 @@
   </div>
 </footer>
 
+<script>
+(function(){
+  var root=document.documentElement;
+  if(!root.classList.contains('anim'))return;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hasIO='IntersectionObserver' in window;
+  function reveal(el){el.classList.add('in');}
+  try{
+    /* ② 스태거 — 그리드 안 카드가 70ms 간격으로 차례대로 */
+    var groups=['.courses .course','.guides .guide','.qa-list .qa-item','.photo-grid .photo','.route .stop'];
+    for(var g=0;g<groups.length;g++){
+      var items=document.querySelectorAll(groups[g]);
+      for(var i=0;i<items.length;i++){
+        items[i].style.setProperty('--rv-delay',(i<6?i:6)*70+'ms');
+      }
+    }
+
+    /* ① 스크롤 리빌 — 화면에 들어올 때 한 번만 */
+    var targets=document.querySelectorAll('.card,.note,.section-head,.photo,.qa,.related,.courses .course,.guides .guide,.qa-list .qa-item,.route .stop');
+    if(reduce||!hasIO){
+      for(var i=0;i<targets.length;i++)reveal(targets[i]);
+    }else{
+      var io=new IntersectionObserver(function(entries){
+        for(var n=0;n<entries.length;n++){
+          if(entries[n].isIntersecting){reveal(entries[n].target);io.unobserve(entries[n].target);}
+        }
+      },{rootMargin:'0px 0px 0px 0px',threshold:0.05});
+      for(var i=0;i<targets.length;i++)io.observe(targets[i]);
+    }
+
+    /* ④ 카운트업 — HTML의 실제 숫자는 그대로 두고, 화면에 보일 때만 0부터 0.9초 */
+    var counts=document.querySelectorAll('.count');
+    function settle(el){el.textContent=el.getAttribute('data-count');}
+    function run(el){
+      var target=parseInt(el.getAttribute('data-count'),10);
+      if(isNaN(target)){return;}
+      var w=el.offsetWidth;
+      if(w){el.style.minWidth=w+'px';}
+      var start=null,dur=900;
+      el.textContent='0';
+      function step(ts){
+        if(start===null){start=ts;}
+        var p=Math.min(1,(ts-start)/dur);
+        var eased=1-Math.pow(1-p,3);
+        el.textContent=String(Math.round(target*eased));
+        if(p<1){requestAnimationFrame(step);}else{settle(el);}
+      }
+      requestAnimationFrame(step);
+    }
+    if(!reduce&&hasIO&&counts.length){
+      var io2=new IntersectionObserver(function(entries){
+        for(var n=0;n<entries.length;n++){
+          if(entries[n].isIntersecting){run(entries[n].target);io2.unobserve(entries[n].target);}
+        }
+      },{threshold:0.5});
+      for(var i=0;i<counts.length;i++)io2.observe(counts[i]);
+    }
+    /* 애니메이션이 중간에 끊겨도 15초 뒤에는 실제 숫자로 되돌립니다(검색·복사 대비) */
+    setTimeout(function(){for(var i=0;i<counts.length;i++)settle(counts[i]);},15000);
+  }catch(e){root.classList.remove('anim');}
+})();
+</script>
 </body>
 </html>

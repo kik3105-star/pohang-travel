@@ -454,6 +454,21 @@ article strong{color:#0f1b30}
   border-radius:14px;
   font-weight:900;
   margin:12px 0;
+  transition:transform .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+
+/* 호버/포커스/터치 시 살짝 떠오르는 리프트 */
+.cta:hover,
+.cta:focus-visible{
+  transform:translateY(-4px);
+  box-shadow:0 16px 34px rgba(15,41,74,.22);
+}
+
+.cta:active{transform:translateY(-1px);box-shadow:0 6px 16px rgba(15,41,74,.14)}
+
+.cta.secondary:hover,
+.cta.secondary:focus-visible{
+  box-shadow:0 14px 30px rgba(15,41,74,.13);
 }
 
 .cta.secondary{
@@ -493,10 +508,12 @@ article strong{color:#0f1b30}
 
 .course:hover,
 .course:focus-visible{
-  transform:translateY(-3px);
+  transform:translateY(-4px);
   border-color:#bad8f6;
-  box-shadow:0 18px 40px rgba(15,41,74,.13);
+  box-shadow:0 20px 44px rgba(15,41,74,.15);
 }
+
+.course:active{transform:translateY(-1px)}
 
 .course-media{
   position:relative;
@@ -646,9 +663,11 @@ article strong{color:#0f1b30}
 .guide:hover,
 .guide:focus-visible{
   border-color:#bad8f6;
-  box-shadow:0 18px 40px rgba(15,41,74,.13);
-  transform:translateY(-3px);
+  box-shadow:0 20px 44px rgba(15,41,74,.15);
+  transform:translateY(-4px);
 }
+
+.guide:active{transform:translateY(-1px)}
 
 .guide-media{
   aspect-ratio:16/9;
@@ -842,4 +861,87 @@ article strong{color:#0f1b30}
   .facts th{width:38%;white-space:normal}
   .card{padding:18px}
   article h2{margin-top:30px}
+}
+
+/* ================================================================
+   모션 (2026-12-05) — ① 스크롤 리빌·슬라이드 업 ② 스태거 ③ 호버 리프트 ④ 카운트업
+   - html.anim 은 <head> 한 줄 스크립트가 붙입니다. 스크립트가 없으면 클래스가 없어
+     아무것도 숨지 않습니다(기본 = 정적 상태로 전부 노출).
+   - 등장 효과는 prefers-reduced-motion:no-preference 일 때만 켜지므로,
+     동작 줄이기를 켠 사용자에게는 처음부터 그대로 보입니다.
+   - 이동은 transform 이 아니라 translate 속성을 써서, 카드 호버(transform)와
+     서로 간섭하지 않습니다. 레이아웃 폭·높이는 바뀌지 않습니다(가로 스크롤 없음).
+   ================================================================ */
+@media (prefers-reduced-motion: no-preference){
+  html.anim .card,
+  html.anim .note,
+  html.anim .section-head,
+  html.anim .photo,
+  html.anim .qa,
+  html.anim .related,
+  html.anim .courses .course,
+  html.anim .guides .guide,
+  html.anim .qa-list .qa-item,
+  html.anim .route .stop{
+    opacity:0;
+    translate:0 18px;
+    transition:opacity .55s cubic-bezier(0.22,1,0.36,1),
+               translate .55s cubic-bezier(0.22,1,0.36,1);
+    transition-delay:var(--rv-delay, 0ms);
+  }
+
+  html.anim .card.in,
+  html.anim .note.in,
+  html.anim .section-head.in,
+  html.anim .photo.in,
+  html.anim .qa.in,
+  html.anim .related.in,
+  html.anim .courses .course.in,
+  html.anim .guides .guide.in,
+  html.anim .qa-list .qa-item.in,
+  html.anim .route .stop.in{
+    opacity:1;
+    translate:0 0;
+  }
+}
+
+/* ④ 카운트업 숫자 — 자리수 변할 때 글자 폭이 흔들리지 않게 */
+.count{
+  display:inline-block;
+  font-variant-numeric:tabular-nums;
+  text-align:left;
+}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+
+  .course,
+  .guide,
+  .cta,
+  .menu a{
+    transition:none;
+  }
+
+  .course:hover,
+  .course:focus-visible,
+  .course:active,
+  .guide:hover,
+  .guide:focus-visible,
+  .guide:active,
+  .cta:hover,
+  .cta:focus-visible,
+  .cta:active{
+    transform:none;
+    box-shadow:none;
+  }
+
+  .course:hover .course-media img,
+  .guide:hover .guide-media img{
+    transform:none;
+  }
+
+  .course-cta span,
+  .guide .more span{
+    transition:none;
+  }
 }
