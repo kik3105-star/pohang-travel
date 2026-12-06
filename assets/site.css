@@ -863,6 +863,59 @@ article strong{color:#0f1b30}
   article h2{margin-top:30px}
 }
 
+/* 명소 카드 (2026-12-07 — 북구·남구 한눈에) */
+.spots{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+  margin:18px 0 6px;
+}
+
+.spot{
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:16px 16px 15px;
+  background:linear-gradient(180deg,#fbfdff,#fff);
+}
+
+.spot-tag{
+  display:inline-block;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.02em;
+  color:var(--blue);
+  background:var(--sky);
+  border-radius:999px;
+  padding:3px 9px;
+  margin-bottom:8px;
+}
+
+.spot strong{
+  display:block;
+  font-size:17px;
+  line-height:1.45;
+  letter-spacing:-.4px;
+}
+
+.spot p{
+  margin:6px 0 8px;
+  font-size:14.5px;
+  line-height:1.7;
+  color:#3d4d68;
+}
+
+.spot-meta{
+  display:block;
+  font-size:13px;
+  font-weight:700;
+  color:var(--muted);
+}
+
+@media(max-width:720px){
+  .spots{grid-template-columns:1fr;gap:12px}
+  .spot{padding:15px 15px 14px}
+}
+
 /* ================================================================
    모션 (2026-12-05) — ① 스크롤 리빌·슬라이드 업 ② 스태거 ③ 호버 리프트 ④ 카운트업
    - html.anim 은 <head> 한 줄 스크립트가 붙입니다. 스크립트가 없으면 클래스가 없어
