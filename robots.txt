@@ -5,3 +5,4 @@ Disallow: /bot-stats.html
 Disallow: /api/
 
 Sitemap: https://pohang-travel.vercel.app/sitemap.xml
+#DaumWebMasterTool:22328f2bdcccc54cc516be9e561c641de2ae5c794e9b4b1a31065bc46a7315fe:1WWNhsBpIA71pYGMpHliMw==
